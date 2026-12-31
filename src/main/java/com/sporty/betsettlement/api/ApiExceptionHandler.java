@@ -1,5 +1,6 @@
 package com.sporty.betsettlement.api;
 
+import com.sporty.betsettlement.application.BetNotFoundException;
 import com.sporty.betsettlement.application.port.MessagePublishingException;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -30,6 +31,13 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
                 "The message broker did not accept the message. Please retry later.");
         problem.setTitle("Message broker unavailable");
+        return problem;
+    }
+
+    @ExceptionHandler(BetNotFoundException.class)
+    ProblemDetail handleBetNotFound(BetNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Bet not found");
         return problem;
     }
 

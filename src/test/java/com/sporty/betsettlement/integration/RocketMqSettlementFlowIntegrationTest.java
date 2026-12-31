@@ -2,13 +2,11 @@ package com.sporty.betsettlement.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.sporty.betsettlement.domain.Bet;
-import com.sporty.betsettlement.domain.BetStatus;
-import com.sporty.betsettlement.persistence.BetRepository;
-import java.math.BigDecimal;
+import com.jayway.jsonpath.JsonPath;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,9 +22,9 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * The whole flow against real brokers, both embedded in the test JVM:
+ * The whole flow against real brokers, both embedded in the test JVM, driven only through the HTTP API:
  * API → Kafka {@code event-outcomes} → bet matching → RocketMQ {@code bet-settlements} → RocketMQ
- * consumer → settled bets in the database.
+ * consumer → settled bets.
  */
 @SpringBootTest(properties = {"app.demo-data.enabled=false", "app.settlement.transport=rocketmq"})
 @AutoConfigureMockMvc
@@ -54,22 +52,31 @@ class RocketMqSettlementFlowIntegrationTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @Autowired
-    private BetRepository betRepository;
-
     @Test
     void outcomeSettlesThePendingBetsThroughRocketMq() throws Exception {
-        Bet onTheWinner = betRepository.save(bet("USER-1", "EVT-1", "LIONS"));
-        Bet onTheLoser = betRepository.save(bet("USER-2", "EVT-1", "TIGERS"));
-        Bet onAnotherEvent = betRepository.save(bet("USER-3", "EVT-2", "LIONS"));
+        long onTheWinner = placeBet("USER-1", "EVT-1", "LIONS");
+        long onTheLoser = placeBet("USER-2", "EVT-1", "TIGERS");
+        long onAnotherEvent = placeBet("USER-3", "EVT-2", "LIONS");
 
         postOutcome("EVT-1", "LIONS");
 
         await().atMost(SETTLEMENT_TIMEOUT).untilAsserted(() -> {
-            assertThat(statusOf(onTheWinner)).isEqualTo(BetStatus.WON);
-            assertThat(statusOf(onTheLoser)).isEqualTo(BetStatus.LOST);
+            assertThat(statusOf(onTheWinner)).isEqualTo("WON");
+            assertThat(statusOf(onTheLoser)).isEqualTo("LOST");
         });
-        assertThat(statusOf(onAnotherEvent)).isEqualTo(BetStatus.PENDING);
+        assertThat(statusOf(onAnotherEvent)).isEqualTo("PENDING");
+    }
+
+    private long placeBet(String userId, String eventId, String backedWinnerId) throws Exception {
+        String bet = mockMvc.perform(post("/api/v1/bets")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"userId": "%s", "eventId": "%s", "eventMarketId": "MATCH_WINNER",
+                                 "eventWinnerId": "%s", "betAmount": 10}
+                                """.formatted(userId, eventId, backedWinnerId)))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        return JsonPath.<Number>read(bet, "$.betId").longValue();
     }
 
     private void postOutcome(String eventId, String winnerId) throws Exception {
@@ -81,11 +88,10 @@ class RocketMqSettlementFlowIntegrationTest {
                 .andExpect(status().isAccepted());
     }
 
-    private BetStatus statusOf(Bet bet) {
-        return betRepository.findById(bet.getId()).orElseThrow().getStatus();
-    }
-
-    private static Bet bet(String userId, String eventId, String backedWinnerId) {
-        return Bet.place(userId, eventId, "MATCH_WINNER", backedWinnerId, new BigDecimal("10.00"));
+    private String statusOf(long betId) throws Exception {
+        String bet = mockMvc.perform(get("/api/v1/bets/{betId}", betId))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        return JsonPath.read(bet, "$.status");
     }
 }
