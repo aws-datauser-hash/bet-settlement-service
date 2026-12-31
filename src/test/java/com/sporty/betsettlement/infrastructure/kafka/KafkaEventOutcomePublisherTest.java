@@ -50,6 +50,18 @@ class KafkaEventOutcomePublisherTest {
     }
 
     @Test
+    void failsWhenKafkaCannotBeReachedAtAll() {
+        // What KafkaTemplate does when the producer gets no metadata within max.block.ms.
+        when(kafkaTemplate.send(anyString(), anyString(), any(EventOutcome.class))).thenThrow(
+                new org.springframework.kafka.KafkaException("Send failed",
+                        new TimeoutException("Topic event-outcomes not present in metadata after 5000 ms.")));
+
+        assertThatExceptionOfType(MessagePublishingException.class)
+                .isThrownBy(() -> publisher.publish(OUTCOME))
+                .withMessageContaining("EVT-1");
+    }
+
+    @Test
     void failsWhenKafkaDoesNotAcknowledgeInTime() {
         when(kafkaTemplate.send(anyString(), anyString(), any(EventOutcome.class)))
                 .thenReturn(new CompletableFuture<>());

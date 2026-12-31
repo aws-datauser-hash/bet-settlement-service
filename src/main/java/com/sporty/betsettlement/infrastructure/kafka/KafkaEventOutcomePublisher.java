@@ -47,7 +47,11 @@ class KafkaEventOutcomePublisher implements EventOutcomePublisher {
             Thread.currentThread().interrupt();
             throw new MessagePublishingException(
                     "Interrupted while publishing the outcome of event " + outcome.eventId(), e);
-        } catch (ExecutionException | TimeoutException | KafkaException e) {
+        } catch (ExecutionException | TimeoutException | KafkaException
+                | org.springframework.kafka.KafkaException e) {
+            // KafkaTemplate throws Spring's KafkaException ("Send failed") when the producer fails at once,
+            // e.g. when Kafka is unreachable and no metadata arrives within max.block.ms. The producer's
+            // own KafkaException covers failures such as a closed producer.
             throw new MessagePublishingException(
                     "Could not publish the outcome of event " + outcome.eventId() + " to Kafka", e);
         }
