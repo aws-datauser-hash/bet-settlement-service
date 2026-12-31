@@ -23,6 +23,18 @@ spring:
         "[max.block.ms]": 5000
         "[request.timeout.ms]": 5000
         "[delivery.timeout.ms]": 10000
+    consumer:
+      group-id: bet-settlement-service
+      # Also read outcomes published while the service was down or before it first started.
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Wraps the JSON deserializer: a malformed record goes to the error handler instead of failing
+      # every poll and blocking the partition.
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        "[spring.deserializer.value.delegate.class]": org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        "[spring.json.value.default.type]": com.sporty.betsettlement.domain.EventOutcome
+        "[spring.json.use.type.headers]": false
 
 management:
   endpoints:
@@ -31,6 +43,10 @@ management:
         include: health,info
 
 app:
+  settlement:
+    # How settlement requests travel from bet matching to settlement.
+    # in-memory: log the payload and settle in-process (no broker needed)
+    transport: in-memory
   demo-data:
     # Seed a few pending bets on startup (see DemoDataSeeder).
     enabled: true
