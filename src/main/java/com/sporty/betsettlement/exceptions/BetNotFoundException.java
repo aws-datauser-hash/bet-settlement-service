@@ -1,4 +1,4 @@
-package com.sporty.betsettlement.application;
+package com.sporty.betsettlement.exceptions;
 
 /**
  * Thrown when a bet is looked up by an ID that does not exist.

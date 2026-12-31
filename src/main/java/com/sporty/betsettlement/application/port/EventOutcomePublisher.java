@@ -1,6 +1,7 @@
 package com.sporty.betsettlement.application.port;
 
 import com.sporty.betsettlement.domain.EventOutcome;
+import com.sporty.betsettlement.exceptions.MessagePublishingException;
 
 /**
  * Outbound port: hands an event outcome over to the messaging infrastructure. Implemented with Kafka.

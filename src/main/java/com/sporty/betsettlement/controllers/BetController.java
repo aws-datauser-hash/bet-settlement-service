@@ -1,7 +1,9 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.controllers;
 
 import com.sporty.betsettlement.application.BetService;
 import com.sporty.betsettlement.domain.Bet;
+import com.sporty.betsettlement.payload.request.PlaceBetRequest;
+import com.sporty.betsettlement.payload.response.BetResponse;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;

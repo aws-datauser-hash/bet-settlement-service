@@ -7,8 +7,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.sporty.betsettlement.application.port.MessagePublishingException;
 import com.sporty.betsettlement.domain.EventOutcome;
+import com.sporty.betsettlement.exceptions.MessagePublishingException;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import org.apache.kafka.clients.producer.ProducerRecord;

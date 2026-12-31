@@ -1,4 +1,4 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.controllers;
 
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.endsWith;
@@ -15,11 +15,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.sporty.betsettlement.application.BetNotFoundException;
 import com.sporty.betsettlement.application.BetService;
 import com.sporty.betsettlement.domain.Bet;
 import com.sporty.betsettlement.domain.BetFixtures;
 import com.sporty.betsettlement.domain.EventOutcome;
+import com.sporty.betsettlement.exceptions.BetNotFoundException;
 import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;

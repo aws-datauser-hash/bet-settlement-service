@@ -1,8 +1,8 @@
 package com.sporty.betsettlement.infrastructure.kafka;
 
 import com.sporty.betsettlement.application.port.EventOutcomePublisher;
-import com.sporty.betsettlement.application.port.MessagePublishingException;
 import com.sporty.betsettlement.domain.EventOutcome;
+import com.sporty.betsettlement.exceptions.MessagePublishingException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;

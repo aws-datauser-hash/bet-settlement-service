@@ -1,4 +1,4 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.controllers;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
@@ -10,8 +10,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.sporty.betsettlement.application.EventOutcomeService;
-import com.sporty.betsettlement.application.port.MessagePublishingException;
 import com.sporty.betsettlement.domain.EventOutcome;
+import com.sporty.betsettlement.exceptions.MessagePublishingException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;

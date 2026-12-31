@@ -1,4 +1,4 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.payload.response;
 
 import com.sporty.betsettlement.domain.Bet;
 import com.sporty.betsettlement.domain.BetStatus;
@@ -18,7 +18,7 @@ public record BetResponse(
         BetStatus status,
         Instant settledAt) {
 
-    static BetResponse from(Bet bet) {
+    public static BetResponse from(Bet bet) {
         return new BetResponse(bet.getId(), bet.getUserId(), bet.getEventId(), bet.getEventMarketId(),
                 bet.getEventWinnerId(), bet.getBetAmount(), bet.getStatus(), bet.getSettledAt());
     }

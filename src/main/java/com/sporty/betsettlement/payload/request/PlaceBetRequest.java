@@ -1,4 +1,4 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.payload.request;
 
 import com.sporty.betsettlement.domain.Bet;
 import jakarta.validation.constraints.Digits;
@@ -18,7 +18,7 @@ public record PlaceBetRequest(
         @NotBlank @Size(max = Bet.MAX_ID_LENGTH) String eventWinnerId,
         @NotNull @Positive @Digits(integer = 17, fraction = 2) BigDecimal betAmount) {
 
-    Bet toBet() {
+    public Bet toBet() {
         return Bet.place(userId, eventId, eventMarketId, eventWinnerId, betAmount);
     }
 }

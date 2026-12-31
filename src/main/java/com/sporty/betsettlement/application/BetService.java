@@ -1,6 +1,7 @@
 package com.sporty.betsettlement.application;
 
 import com.sporty.betsettlement.domain.Bet;
+import com.sporty.betsettlement.exceptions.BetNotFoundException;
 import com.sporty.betsettlement.persistence.BetRepository;
 import java.util.List;
 import org.slf4j.Logger;

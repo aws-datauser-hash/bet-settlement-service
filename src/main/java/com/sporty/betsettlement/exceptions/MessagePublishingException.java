@@ -1,4 +1,4 @@
-package com.sporty.betsettlement.application.port;
+package com.sporty.betsettlement.exceptions;
 
 /**
  * Thrown when a message could not be handed over to the message broker.

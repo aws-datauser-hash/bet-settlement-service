@@ -14,10 +14,10 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.sporty.betsettlement.application.port.BetSettlementPublisher;
-import com.sporty.betsettlement.application.port.MessagePublishingException;
 import com.sporty.betsettlement.domain.BetSettlementMessage;
 import com.sporty.betsettlement.domain.BetStatus;
 import com.sporty.betsettlement.domain.EventOutcome;
+import com.sporty.betsettlement.exceptions.MessagePublishingException;
 import com.sporty.betsettlement.persistence.BetRepository;
 import java.util.List;
 import org.junit.jupiter.api.Test;

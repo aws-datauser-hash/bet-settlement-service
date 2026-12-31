@@ -1,8 +1,8 @@
 package com.sporty.betsettlement.application;
 
 import com.sporty.betsettlement.application.port.EventOutcomePublisher;
-import com.sporty.betsettlement.application.port.MessagePublishingException;
 import com.sporty.betsettlement.domain.EventOutcome;
+import com.sporty.betsettlement.exceptions.MessagePublishingException;
 import org.springframework.stereotype.Service;
 
 /**

@@ -1,6 +1,7 @@
 package com.sporty.betsettlement.application.port;
 
 import com.sporty.betsettlement.domain.BetSettlementMessage;
+import com.sporty.betsettlement.exceptions.MessagePublishingException;
 
 /**
  * Outbound port: hands a bet settlement request over to the messaging infrastructure. Implemented with

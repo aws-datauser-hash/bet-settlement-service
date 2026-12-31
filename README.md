@@ -51,7 +51,10 @@ The code is split into a domain core and adapters around it (`src/main/java/com/
 | `domain` | `Bet` (the aggregate that owns the settlement rule), `EventOutcome`, `BetSettlementMessage`, `BetStatus` |
 | `application` | The use cases: `EventOutcomeService`, `BetMatchingService`, `BetSettlementService`, `BetService` |
 | `application.port` | `EventOutcomePublisher` and `BetSettlementPublisher`, the interfaces the use cases send through |
-| `api` | REST controllers, request and response bodies, and error handling |
+| `controllers` | The REST controllers: `EventOutcomeController` and `BetController` |
+| `payload.request` | Request bodies: `PublishEventOutcomeRequest` and `PlaceBetRequest` |
+| `payload.response` | Response bodies: `EventOutcomeResponse` and `BetResponse` |
+| `exceptions` | `BetNotFoundException`, `MessagePublishingException`, and `ApiExceptionHandler`, which turns errors into problem details |
 | `infrastructure.kafka` | Kafka producer, listener, topic and error handling |
 | `infrastructure.rocketmq` | RocketMQ producer, push consumer and message listener |
 | `infrastructure.inmemory` | The alternative settlement transport that needs no broker |

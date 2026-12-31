@@ -1,7 +1,9 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.controllers;
 
 import com.sporty.betsettlement.application.EventOutcomeService;
 import com.sporty.betsettlement.domain.EventOutcome;
+import com.sporty.betsettlement.payload.request.PublishEventOutcomeRequest;
+import com.sporty.betsettlement.payload.response.EventOutcomeResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;

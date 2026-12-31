@@ -1,4 +1,4 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.payload.response;
 
 import com.sporty.betsettlement.domain.EventOutcome;
 
@@ -7,7 +7,7 @@ import com.sporty.betsettlement.domain.EventOutcome;
  */
 public record EventOutcomeResponse(String eventId, String eventName, String eventWinnerId) {
 
-    static EventOutcomeResponse from(EventOutcome outcome) {
+    public static EventOutcomeResponse from(EventOutcome outcome) {
         return new EventOutcomeResponse(outcome.eventId(), outcome.eventName(), outcome.eventWinnerId());
     }
 }

@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import com.sporty.betsettlement.domain.Bet;
 import com.sporty.betsettlement.domain.BetFixtures;
 import com.sporty.betsettlement.domain.BetStatus;
+import com.sporty.betsettlement.exceptions.BetNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;

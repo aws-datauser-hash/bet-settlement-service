@@ -1,7 +1,5 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.exceptions;
 
-import com.sporty.betsettlement.application.BetNotFoundException;
-import com.sporty.betsettlement.application.port.MessagePublishingException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.slf4j.Logger;

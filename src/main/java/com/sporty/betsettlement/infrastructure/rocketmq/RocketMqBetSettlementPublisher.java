@@ -1,8 +1,8 @@
 package com.sporty.betsettlement.infrastructure.rocketmq;
 
 import com.sporty.betsettlement.application.port.BetSettlementPublisher;
-import com.sporty.betsettlement.application.port.MessagePublishingException;
 import com.sporty.betsettlement.domain.BetSettlementMessage;
+import com.sporty.betsettlement.exceptions.MessagePublishingException;
 import org.apache.rocketmq.client.exception.MQBrokerException;
 import org.apache.rocketmq.client.exception.MQClientException;
 import org.apache.rocketmq.client.producer.DefaultMQProducer;

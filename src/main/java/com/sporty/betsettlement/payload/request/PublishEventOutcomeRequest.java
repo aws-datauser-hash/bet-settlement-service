@@ -1,4 +1,4 @@
-package com.sporty.betsettlement.api;
+package com.sporty.betsettlement.payload.request;
 
 import com.sporty.betsettlement.domain.Bet;
 import com.sporty.betsettlement.domain.EventOutcome;
@@ -13,7 +13,7 @@ public record PublishEventOutcomeRequest(
         @NotBlank @Size(max = 255) String eventName,
         @NotBlank @Size(max = Bet.MAX_ID_LENGTH) String eventWinnerId) {
 
-    EventOutcome toEventOutcome() {
+    public EventOutcome toEventOutcome() {
         return new EventOutcome(eventId, eventName, eventWinnerId);
     }
 }
