@@ -79,6 +79,40 @@
 			<artifactId>awaitility</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!--
+		  A real RocketMQ name server and broker, started inside the test JVM (see EmbeddedRocketMq).
+		  The exclusions stop them from changing the application's own classpath: the broker's javassist
+		  (which RocketMQ does not use) would replace the version the RocketMQ client resolves, and its
+		  SLF4J bridge is a second SLF4J provider competing with Logback.
+		-->
+		<dependency>
+			<groupId>org.apache.rocketmq</groupId>
+			<artifactId>rocketmq-namesrv</artifactId>
+			<version>${rocketmq.version}</version>
+			<scope>test</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>io.github.aliyunmq</groupId>
+					<artifactId>rocketmq-shaded-slf4j-api-bridge</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.rocketmq</groupId>
+			<artifactId>rocketmq-broker</artifactId>
+			<version>${rocketmq.version}</version>
+			<scope>test</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>org.javassist</groupId>
+					<artifactId>javassist</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>io.github.aliyunmq</groupId>
+					<artifactId>rocketmq-shaded-slf4j-api-bridge</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -103,7 +137,13 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
-					<argLine>-javaagent:${org.mockito:mockito-core:jar}</argLine>
+					<!--
+					  Mockito runs as a regular agent instead of attaching itself at runtime, which the JDK warns about.
+					  user.home is target/ so the tests leave nothing in the developer's home directory: the embedded
+					  RocketMQ broker, like a real one, writes its logs (logs/rocketmqlogs) under user.home, and the
+					  log of its RocksDB store cannot be moved anywhere else.
+					-->
+					<argLine>-javaagent:"${org.mockito:mockito-core:jar}" -Duser.home="${project.build.directory}"</argLine>
 				</configuration>
 			</plugin>
 		</plugins>

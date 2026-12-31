@@ -44,9 +44,10 @@ management:
 
 app:
   settlement:
-    # How settlement requests travel from bet matching to settlement.
-    # in-memory: log the payload and settle in-process (no broker needed)
-    transport: in-memory
+    # How settlement requests travel from bet matching to settlement:
+    #   rocketmq  - publish to the bet-settlements topic and consume it back (default, needs RocketMQ)
+    #   in-memory - log the payload and settle in-process (no broker needed)
+    transport: rocketmq
   demo-data:
     # Seed a few pending bets on startup (see DemoDataSeeder).
     enabled: true
@@ -56,3 +57,9 @@ app:
       partitions: 3
       replicas: 1
       send-timeout: 15s
+  rocketmq:
+    name-server: localhost:9876
+    topic: bet-settlements
+    producer-group: bet-settlement-producer
+    consumer-group: bet-settlement-consumer
+    send-timeout: 3s
