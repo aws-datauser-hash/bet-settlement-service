@@ -10,6 +10,19 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: create-drop
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
+      properties:
+        # Plain JSON on the wire: consumers do not need this service's Java class names.
+        "[spring.json.add.type.headers]": false
+        # Fail within seconds instead of blocking the API for a minute when Kafka is down.
+        "[max.block.ms]": 5000
+        "[request.timeout.ms]": 5000
+        "[delivery.timeout.ms]": 10000
 
 management:
   endpoints:
@@ -21,3 +34,9 @@ app:
   demo-data:
     # Seed a few pending bets on startup (see DemoDataSeeder).
     enabled: true
+  kafka:
+    event-outcomes:
+      topic: event-outcomes
+      partitions: 3
+      replicas: 1
+      send-timeout: 15s
